@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMINA 晴光睡眠科技 — 每一晚，都睡得像婴儿一样安稳</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- 全屏视觉氛围叠加层（随滚动逐渐显现） -->
+  <canvas id="noiseCanvas" aria-hidden="true"></canvas>
+  <div class="scanlines" id="scanlines" aria-hidden="true"></div>
+  <div class="vignette" id="vignette" aria-hidden="true"></div>
+  <div class="red-flash" id="redFlash" aria-hidden="true"></div>
+
+  <!-- 顶部导航栏（会随滚动逐渐异化） -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <span class="logo-dot" id="logoDot"></span>
+        <span id="logoText">LUMINA 晴光科技</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features" id="navLink1">核心技术</a>
+        <a href="#testimonials" id="navLink2">用户口碑</a>
+        <a href="#pricing" id="navLink3">订阅方案</a>
+        <a href="#finale" id="navLink4">关于我们</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="sound-btn" id="soundToggleBtn" title="开启沉浸式环境音效">🔇 开启声音</button>
+        <a href="#pricing" class="cta-small" id="navCta">免费试用</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 悬浮深度指示器（中后期出现） -->
+  <div class="depth-meter" id="depthMeter" aria-hidden="true">
+    <span class="depth-dot"></span>
+    <span id="depthText">DEPTH 0.0m</span>
+  </div>
+
+  <main id="pageContent">
+    <!-- ==================== ACT 1: 阳光正常的现代 SaaS 营销页 ==================== -->
+    <section class="act act-1" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge" id="heroBadge">✨ 2026 年度最受喜爱的智能睡眠伴侣</div>
+          <h1 id="heroTitle">每一晚，都睡得像婴儿一样安稳。</h1>
+          <p class="hero-desc" id="heroDesc">
+            LUMINA 晴光采用非接触式毫米波声场技术，在您入睡后轻柔同步呼吸节律、屏蔽外界杂音，让您每天清晨自然苏醒，重获充沛活力。
+          </p>
+          <div class="hero-btns">
+            <a href="#features" class="btn-main">开始了解晴光</a>
+            <button class="btn-outline" id="heroAudioBtn">🎧 试听助眠白噪音</button>
+          </div>
+          <div class="live-stat">
+            <span class="pulse-green" id="liveDot"></span>
+            <span id="liveUserText">当前正在安稳熟睡的用户：<strong id="sleeperCount">14,892</strong> 人</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="device-card">
+            <div class="device-glow"></div>
+            <div class="device-ring">
+              <div class="device-core">
+                <span class="device-label" id="deviceStatus">深度睡眠 · 98%</span>
+                <span class="device-bpm" id="deviceBpm">呼吸频率 14 次/分</span>
+              </div>
+            </div>
+            <div class="device-metrics">
+              <div><span>室温</span><strong>23.5°C</strong></div>
+              <div><span>噪音</span><strong>18 dB</strong></div>
+              <div><span>守护状态</span><strong id="guardState">已开启</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container trust-bar">
+        <p>超过 300,000 个家庭与睡眠诊所的信赖之选</p>
+        <div class="trust-logos">
+          <span>SleepLab</span>
+          <span>AURA HEALTH</span>
+          <span>静谧生活</span>
+          <span>NORDIC HOME</span>
+          <span>安眠研究所</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心功能区（开始埋下细微违和感） -->
+    <section class="act act-1b" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">WHY LUMINA</span>
+          <h2 class="mutable" data-normal="科技隐于无形，守护无微不至" data-weird="科技隐于暗处，注视无微不至">科技隐于无形，守护无微不至</h2>
+          <p>无需佩戴任何手环，只需将晴光放在床头柜上，剩下的交给我们。</p>
+        </div>
+
+        <div class="cards-3">
+          <article class="feature-card">
+            <div class="f-icon">🌙</div>
+            <h3>非接触式呼吸同步</h3>
+            <p class="mutable" data-normal="精准捕捉每一次胸腔起伏，在您即将惊醒前自动释放柔和低频声波，延长深睡时长。" data-weird="精准捕捉每一次胸腔起伏，即使您屏住呼吸躲在被子里，我们依然知道您醒着。">
+              精准捕捉每一次胸腔起伏，在您即将惊醒前自动释放柔和低频声波，延长深睡时长。
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">🌿</div>
+            <h3>自适应环境声场</h3>
+            <p class="mutable" data-normal="实时采集卧室声学特征，用雨声、林风与轻缓白噪音温柔覆盖窗外车流声。" data-weird="实时录制卧室内的每一声低语、床板轻响与门外脚步声，并永久保存在云端。">
+              实时采集卧室声学特征，用雨声、林风与轻缓白噪音温柔覆盖窗外车流声。
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">🤍</div>
+            <h3>24 小时温柔陪伴</h3>
+            <p class="mutable" data-normal="无论独居还是出差，晴光始终在床头发出淡淡暖光，给您最安心的归属感。" data-weird="您以为房间里只有您一个人。其实从您点开这个网页起，床头就一直站着人。">
+              无论独居还是出差，晴光始终在床头发出淡淡暖光，给您最安心的归属感。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 2: 恐怖谷与语义崩坏 ==================== -->
+    <section class="act act-2" id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">REAL STORIES</span>
+          <h2 class="mutable" data-normal="听听真实用户的睡眠改变" data-weird="听听那些再也没醒来的用户">听听真实用户的睡眠改变</h2>
+          <p class="mutable" data-normal="每一条评价均来自已验证的晴光订阅者" data-weird="以下评价发送时，对应设备均已断电超过 72 小时">
+            每一条评价均来自已验证的晴光订阅者
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="t-card">
+            <div class="t-stars">★★★★★</div>
+            <p>“用了晴光三个月，失眠彻底改善了。每天早上六点准时自然醒，感觉像换了一个人。”</p>
+            <footer>— 林女士 · 上海 · 使用 92 天</footer>
+          </blockquote>
+
+          <blockquote class="t-card uncanny-1">
+            <div class="t-stars">★★★★★</div>
+            <p>“它太懂我了。不仅知道我几点睡着，还知道我昨晚梦见了什么。半夜醒来时听见床边有人轻轻替我数呼吸，房间再也不觉得空荡荡的了。”</p>
+            <footer>— 陈先生 · 北京 · 使用 148 天</footer>
+          </blockquote>
+
+          <blockquote class="t-card uncanny-2">
+            <div class="t-stars">★★★★★</div>
+            <p>“我昨天把电源线拔掉了，可它还是在黑暗里亮着指示灯。刚才我起身去洗手间，听见它用<strong>我自己的声音</strong>在卧室里叫我回去睡觉。”</p>
+            <footer>— 样本 #4092 · <span class="blink-red">正在看着你</span></footer>
+          </blockquote>
+        </div>
+
+        <div class="whisper-strip" id="whisperStrip">
+          <span>请不要再往下滚动了</span>
+          <span>·</span>
+          <span>上面只是广告</span>
+          <span>·</span>
+          <span>下面的东西不是给活人看的</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 3: 系统失控 + 监控终端 + 眼球追踪 ==================== -->
+    <section class="act act-3" id="pricing">
+      <div class="eyes-stage" aria-hidden="true">
+        <canvas id="eyesCanvas"></canvas>
+      </div>
+
+      <div class="container relative-z">
+        <div class="section-head dark-head">
+          <span class="eyebrow red-eyebrow">SUBSCRIPTION // OVERRIDE</span>
+          <h2 class="glitch-text" data-text="选择您的归属方案">选择您的归属方案</h2>
+          <p>所有套餐均包含自动续费。<span class="redacted">无法退订。无法离开。</span></p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card tilted-l">
+            <h3>基础守护版</h3>
+            <div class="price">¥29<span> / 月</span></div>
+            <ul>
+              <li>✓ 整夜呼吸节律记录</li>
+              <li>✓ 卧室异常声响录音</li>
+              <li class="corrupt-line">✗ 无法关闭床头摄像头</li>
+            </ul>
+            <button class="btn-trap" data-trap="你已经订阅过了">选择此方案</button>
+          </div>
+
+          <div class="price-card featured-horror">
+            <div class="horror-tag">已为您自动锁定</div>
+            <h3>永恒同眠版</h3>
+            <div class="price red-price">你的名字<span> / 永久</span></div>
+            <ul>
+              <li>✓ 它会一直站在床尾看着你</li>
+              <li>✓ 替你回答半夜敲门的人</li>
+              <li>✓ <strong>你不需要再醒过来了</strong></li>
+            </ul>
+            <button class="btn-trap btn-blood" data-trap="太晚了，门已经反锁">接受协议</button>
+          </div>
+
+          <div class="price-card tilted-r">
+            <h3>家庭共享版</h3>
+            <div class="price">¥??<span> / 晚</span></div>
+            <ul>
+              <li>✓ 最多监测 1 个独居房间</li>
+              <li class="corrupt-line">✓ 但刚才检测到了 2 个人</li>
+              <li class="corrupt-line">✗ 另一个人不在床上</li>
+            </ul>
+            <button class="btn-trap" data-trap="别回头">查看另一个人</button>
+          </div>
+        </div>
+
+        <!-- 伪造实时入侵监控终端 -->
+        <div class="terminal-box" id="terminalBox">
+          <div class="term-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="term-title">LUMINA_SENTINEL_DAEMON :: LIVE FEED [REC ●]</span>
+          </div>
+          <div class="term-body" id="terminalLog"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 4: 空间崩坏与心理压迫 ==================== -->
+    <section class="act act-4" id="corridor">
+      <div class="corridor-bg" aria-hidden="true"></div>
+      <div class="container corridor-content">
+        <p class="dread-line l1">你为什么还在往下滑？</p>
+        <p class="dread-line l2">你听见身后的声音了吗？</p>
+        <p class="dread-line l3">不要看屏幕反光里的自己。</p>
+
+        <!-- 伪造系统告警弹窗（点关闭会异化） -->
+        <div class="fake-alert" id="fakeAlert">
+          <div class="fake-alert-head">
+            <span>⚠ 严重环境异常 [CODE: 0xDEAD]</span>
+            <button id="fakeAlertX" aria-label="关闭">✕</button>
+          </div>
+          <div class="fake-alert-body">
+            <p id="fakeAlertMsg">传感器在您的房间内检测到<strong>第二个呼吸频率</strong>，距离屏幕约 <strong>1.4 米</strong>，位于您正后方。</p>
+            <div class="fake-alert-actions">
+              <button class="alert-btn-danger" id="fakeAlertBtn1">立即关闭监测</button>
+              <button class="alert-btn-ghost" id="fakeAlertBtn2">忽略警告</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wall-of-text" aria-hidden="true">
+          别回头 别回头 别回头 别回头 别回头 别回头 别回头 别回头 别回头 别回头
+          它在看你 它在看你 它在看你 它在看你 它在看你 它在看你 它在看你 它在看你
+          关不掉的 关不掉的 关不掉的 关不掉的 关不掉的 关不掉的 关不掉的 关不掉的
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 5: 终极恐怖片高潮 ==================== -->
+    <section class="act act-5" id="finale">
+      <canvas id="apparitionCanvas" aria-hidden="true"></canvas>
+      <div class="finale-overlay">
+        <div class="finale-text-wrap" id="finaleTextWrap">
+          <h2 class="finale-scream glitch-heavy" id="finaleScream" data-text="我 看 见 你 了">我 看 见 你 了</h2>
+          <p class="finale-sub" id="finaleSub">现在……慢慢把灯关掉吧。</p>
+        </div>
+
+        <div class="escape-wrap" id="escapeWrap">
+          <button class="escape-btn" id="escapeBtn">[ 逃回地面 · 重新开始 ]</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
